@@ -1,5 +1,5 @@
 import * as THREE from 'three';
 
-const scene = new THREE.Scene
+const scene = new THREE.Scene();
 
-scene.background
+scene.background = new THREE.Color('#5b5151');
