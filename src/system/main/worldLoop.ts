@@ -1,0 +1,16 @@
+
+let LAST_TIME = Date.now();
+const TICK_TIME = 1/20;
+let accumulator = 0;
+
+export function worldLoop(){
+    let NOW_TIME = Date.now();
+    let dt = Math.min((NOW_TIME - LAST_TIME)/1000,0.1);
+    LAST_TIME = NOW_TIME;
+    accumulator += dt;
+    while (accumulator >= TICK_TIME) {
+        accumulator -= TICK_TIME;
+    }
+
+    requestAnimationFrame(worldLoop);
+}
