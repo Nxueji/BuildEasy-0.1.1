@@ -1,4 +1,8 @@
 import { entities } from "../base/npc";
+import { renderer } from "../../render/renderer";
+import { camera } from "../../render/camera";
+import { updateCamera } from "../../render/camera";
+import { scene } from "../../render/scene";
 
 let LAST_TIME = Date.now();
 const TICK_TIME = 1/20;
@@ -15,6 +19,9 @@ export function worldLoop(){
         }
         accumulator -= TICK_TIME;
     }
+
+    updateCamera();
+    renderer.render(scene,camera)
 
     requestAnimationFrame(worldLoop);
 }

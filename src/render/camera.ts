@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { player } from "../user";
 
 let baseWidth = 160; //基准宽(改比例改这里)
 let viewHeight = 0;
@@ -18,4 +19,10 @@ export const camera = new THREE.OrthographicCamera(
     viewHeight / 2,
     -(viewHeight / 2),
     0.1, 1000);
+
+export function updateCamera() {
+    camera.position.set(player.x, 100, player.z);
+    camera.up.set(0, 0, -1);
+    camera.lookAt(player.x, 0, player.z);
+}
 
