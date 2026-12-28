@@ -6,9 +6,9 @@ let viewWidth = baseWidth;
 
 const aspect = window.innerWidth / window.innerHeight;
 
-if (aspect > 1) {
+if (aspect >= 1) {
     viewHeight = baseWidth / aspect;
-} if (aspect <= 1) {
+} if (aspect < 1) {
     //占位
 }
 

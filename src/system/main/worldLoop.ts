@@ -1,3 +1,4 @@
+import { entities } from "../base/npc";
 
 let LAST_TIME = Date.now();
 const TICK_TIME = 1/20;
@@ -9,6 +10,9 @@ export function worldLoop(){
     LAST_TIME = NOW_TIME;
     accumulator += dt;
     while (accumulator >= TICK_TIME) {
+        for (const item of entities) {
+            item.move(TICK_TIME);
+        }
         accumulator -= TICK_TIME;
     }
 
