@@ -9,7 +9,6 @@ export class Player extends CreatNpc {
         if (keyboard["KeyS"]) this.z += dis;
         if (keyboard["KeyA"]) this.x -= dis;
         if (keyboard["KeyD"]) this.x += dis;
-
     }
 }
 

@@ -5,7 +5,7 @@ let baseWidth = 160; //基准宽(改比例改这里)
 let viewHeight = 0;
 let viewWidth = baseWidth;
 
-const aspect = window.innerWidth / window.innerHeight;
+let aspect = window.innerWidth / window.innerHeight;
 
 if (aspect >= 1) {
     viewHeight = baseWidth / aspect;
@@ -21,7 +21,7 @@ export const camera = new THREE.OrthographicCamera(
     0.1, 1000);
 
 export function updateCamera() {
-    camera.position.set(player.x, 100, player.z);
+    camera.position.set(player.x, 100, player.z + 17.6);
     camera.up.set(0, 0, -1);
     camera.lookAt(player.x, 0, player.z);
 }
