@@ -33,5 +33,3 @@ export function creatFloor() {
         creatFromFloor.push(mesh);
     }
 }
-
-

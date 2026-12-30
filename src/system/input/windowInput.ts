@@ -57,8 +57,3 @@ window.addEventListener("mouseup", (event) => {
         mouseRecord.right = false;
     }
 })
-
-export const vector2 = new THREE.Vector2();
-export function record() {
-    vector2.set(mouseRecord.x, mouseRecord.y)
-}

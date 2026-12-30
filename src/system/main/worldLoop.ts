@@ -3,7 +3,6 @@ import { renderer } from "../../render/renderer";
 import { camera } from "../../render/camera";
 import { updateCamera } from "../../render/camera";
 import { scene } from "../../render/scene";
-import { record } from "../input/windowInput";
 
 let LAST_TIME = Date.now();
 const TICK_TIME = 1/20;
@@ -22,7 +21,6 @@ export function worldLoop(){
     }
 
     updateCamera();
-    record();
     renderer.render(scene,camera)
 
     requestAnimationFrame(worldLoop);
