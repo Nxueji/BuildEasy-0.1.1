@@ -1,6 +1,8 @@
 
 import * as THREE from 'three';
-
+import { updateRaycaster } from "../../render/raycaster";
+import { creatFloor } from "../../objects/objects/floor";
+import { updateScene } from "../../render/scene";
 //keyboard
 
 export const keyboard: any = {};
@@ -30,12 +32,17 @@ window.addEventListener("mousedown", (event) => {
     mouseRecord.y = -(event.clientY / window.innerHeight) * 2 + 1;
     if (event.button === LEFT) {
         mouseRecord.left = true;
+        updateRaycaster();
+        creatFloor();
+        updateScene();
     }
     if (event.button === MIDDLE) {
         mouseRecord.middle = true;
+        updateRaycaster();
     }
     if (event.button === RIGHT) {
         mouseRecord.right = true;
+        updateRaycaster();
     }
 })
 

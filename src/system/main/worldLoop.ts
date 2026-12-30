@@ -4,7 +4,7 @@ import { camera } from "../../render/camera";
 import { updateCamera } from "../../render/camera";
 import { scene } from "../../render/scene";
 import { record } from "../input/windowInput";
-import { updateRaycaster } from "../../render/raycaster";
+
 let LAST_TIME = Date.now();
 const TICK_TIME = 1/20;
 let accumulator = 0;
@@ -23,7 +23,6 @@ export function worldLoop(){
 
     updateCamera();
     record();
-    updateRaycaster();
     renderer.render(scene,camera)
 
     requestAnimationFrame(worldLoop);

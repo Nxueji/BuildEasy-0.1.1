@@ -1,9 +1,11 @@
 import * as THREE from 'three';
 import { sceneObject } from "./floorRegistry";
+import { target } from "../../render/raycaster";
 
 export let creatFromFloor: any[] = [];
 
 let floorId: string
+
 export function creatFloor() {
     for (const item of sceneObject) {
         floorId = item.id
@@ -26,18 +28,10 @@ export function creatFloor() {
 
         const mesh = new THREE.Mesh(geometry, material);
         mesh.rotation.x = -Math.PI / 2;
+        mesh.position.set(target.x,target.y,target.z);
 
         creatFromFloor.push(mesh);
     }
 }
-
-function go() {
-    const ok = true;
-    if (ok === true) {
-        creatFloor();
-    } else (console.log("false"))
-}
-
-go();
 
 
