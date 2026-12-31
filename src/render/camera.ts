@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { player } from "../user";
 
-let baseWidth = 160; //基准宽(改比例改这里)
+let baseWidth = 80; //基准宽(改比例改这里)
 let viewHeight = 0;
 let viewWidth = baseWidth;
 

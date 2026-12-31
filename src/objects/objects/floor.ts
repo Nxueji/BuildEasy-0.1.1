@@ -12,12 +12,19 @@ export function creatFloor() {
 
         const geometry = new THREE.PlaneGeometry(4, 4);
 
+        const baseColorURL = new URL(`../../assets/textures/floor/${floorId}/${floorId}_BaseColor.png`,import.meta.url).href;
+        const roughnessURL = new URL(`../../assets/textures/floor/${floorId}/${floorId}_Roughness.png`,import.meta.url).href;
+        const normalURL = new URL(`../../assets/textures/floor/${floorId}/${floorId}_Normal.png`,import.meta.url).href;
+        const aoURL = new URL(`../../assets/textures/floor/${floorId}/${floorId}_AO.png`,import.meta.url).href;
+
         const loader = new THREE.TextureLoader();
-        const baseColor = loader.load(`assets/textures/floor/${floorId}/${floorId}_BaseColor.png`);
-        const roughness = loader.load(`assets/textures/floor/${floorId}/${floorId}_Roughness.png`);
-        const normal = loader.load(`assets/textures/floor/${floorId}/${floorId}_Normal.png`);
-        const ao = loader.load(`assets/textures/floor/${floorId}/${floorId}_AO.png`);
+        const baseColor = loader.load(`${baseColorURL}`);
+        const roughness = loader.load(`${roughnessURL}`);
+        const normal = loader.load(`${normalURL}`);
+        const ao = loader.load(`${aoURL}`);
         baseColor.colorSpace = THREE.SRGBColorSpace;
+
+        geometry.setAttribute(`uv1`,geometry.attributes.uv)
 
         const material = new THREE.MeshStandardMaterial({
             map: baseColor,
